@@ -1,5 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
+import '../../rewards/domain/reward_milestone.dart';
+
 class AdminEvent {
   const AdminEvent({
     required this.id,
@@ -13,6 +15,7 @@ class AdminEvent {
     required this.createdBy,
     required this.createdAt,
     this.maxParticipants,
+    this.rewards = RewardMilestone.defaults,
   });
 
   final String id;
@@ -26,6 +29,9 @@ class AdminEvent {
   final String createdBy;
   final DateTime createdAt;
   final int? maxParticipants;
+
+  /// Prizes for collecting 50 / 80 / 100% of the event's points.
+  final List<RewardMilestone> rewards;
 
   bool get isLive => status == 'live';
 
@@ -43,6 +49,7 @@ class AdminEvent {
       createdBy: data['createdBy'] as String? ?? '',
       createdAt: (data['createdAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
       maxParticipants: (data['maxParticipants'] as num?)?.toInt(),
+      rewards: RewardMilestone.listFromData(data['rewards']),
     );
   }
 }

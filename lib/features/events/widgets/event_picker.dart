@@ -7,7 +7,7 @@ import '../../../theme/typography.dart';
 import '../data/event_repository.dart';
 import '../domain/admin_event.dart';
 
-/// Shared "event picker pills" header, used by Leaderboard/Participants
+/// Shared "event picker pills" header, used by Rewards/Participants
 /// screens (Quests has its own copy since it also owns the quest-add
 /// button row alongside the chips).
 class EventPicker extends StatefulWidget {

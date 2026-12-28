@@ -67,7 +67,7 @@ service cloud.firestore {
       }
 
       match /participants/{uid} {
-        allow read: if isSignedIn(); // needed for the live leaderboard query across all participants
+        allow read: if isSignedIn(); // the admin console's Rewards tab lists every participant
         allow create: if isOwner(uid)
           && request.resource.data.displayName is string
           && request.resource.data.collectedCount == 0
@@ -93,7 +93,13 @@ service cloud.firestore {
           || (isAdmin()
               && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['totalPoints', 'bonusPoints'])
               && request.resource.data.totalPoints is int
-              && request.resource.data.bonusPoints is int);
+              && request.resource.data.bonusPoints is int)
+          // Prizes handed over at the reward desk
+          // (ParticipantRepository.setRewardClaimed, admin console's Rewards
+          // tab) — milestone percents only, nothing else on the doc.
+          || (isAdmin()
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['rewardsClaimed'])
+              && request.resource.data.rewardsClaimed is list);
         // Only via EventRepository.deleteEvent's cascade — a live event never
         // deletes participants, so this can't be used to erase progress out
         // from under an active game.
