@@ -90,10 +90,10 @@ class _RewardSettingsCardState extends State<RewardSettingsCard> {
               ),
             ],
           ),
-          const SizedBox(height: AppSpacing.sm12),
+          const SizedBox(height: AppSpacing.xs8),
           for (var i = 0; i < RewardMilestone.defaults.length; i++)
             Padding(
-              padding: const EdgeInsets.only(top: AppSpacing.xs8),
+              padding: const EdgeInsets.only(top: AppSpacing.sm14),
               child: Row(
                 children: [
                   SizedBox(

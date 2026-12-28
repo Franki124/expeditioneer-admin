@@ -42,7 +42,12 @@ class QuestQrCode extends StatelessWidget {
           // Only the white margin gets rounded, not the QR pattern itself —
           // clipping the code's own corners risks biting into its finder
           // patterns and hurting scannability.
-          child: QrImageView(data: data, size: size, gapless: true),
+          // The fixed box also lets the code sit inside layouts that ask for
+          // intrinsic sizes (like equal-height grid rows).
+          child: SizedBox.square(
+            dimension: size,
+            child: QrImageView(data: data, size: size, gapless: true),
+          ),
         ),
         const SizedBox(height: 8),
         SizedBox(
