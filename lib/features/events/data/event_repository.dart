@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 
+import '../../rewards/domain/reward_milestone.dart';
 import '../domain/admin_event.dart';
 
 const _joinCodeChars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // no 0/O/1/I
@@ -93,6 +94,11 @@ class EventRepository {
       'endAt': Timestamp.fromDate(endAt),
       'maxParticipants': maxParticipants,
     });
+  }
+
+  /// Saves the names of the event's three reward prizes (50 / 80 / 100%).
+  Future<void> updateRewards(String eventId, List<RewardMilestone> rewards) {
+    return _events.doc(eventId).update({'rewards': [for (final reward in rewards) reward.toMap()]});
   }
 
   Future<void> updateStatus(String eventId, String status) {

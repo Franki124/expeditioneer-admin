@@ -9,14 +9,14 @@ import '../assets/presentation/assets_screen.dart';
 import '../auth/cubit/admin_auth_cubit.dart';
 import '../events/domain/admin_event.dart';
 import '../events/presentation/events_screen.dart';
-import '../leaderboard/presentation/leaderboard_screen.dart';
 import '../participants/presentation/participants_screen.dart';
 import '../quests/presentation/quests_screen.dart';
+import '../rewards/presentation/rewards_screen.dart';
 
 enum _Section {
   events('Events', Icons.event),
   quests('Quests', Icons.map),
-  leaderboard('Leaderboard', Icons.leaderboard),
+  rewards('Rewards', Icons.emoji_events),
   analytics('Analytics', Icons.bar_chart),
   assets('Assets', Icons.perm_media),
   participants('Participants', Icons.people);
@@ -109,7 +109,7 @@ class _AdminShellScreenState extends State<AdminShellScreen> {
       _Section.events => EventsScreen(onViewParticipants: _viewParticipants),
       _Section.quests => const QuestsScreen(),
       _Section.assets => const AssetsScreen(),
-      _Section.leaderboard => const LeaderboardScreen(),
+      _Section.rewards => const RewardsScreen(),
       _Section.participants => ParticipantsScreen(initialEventId: _preselectedParticipantsEventId),
       _Section.analytics => const AnalyticsScreen(),
     };

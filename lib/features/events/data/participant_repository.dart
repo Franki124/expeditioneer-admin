@@ -13,12 +13,11 @@ class ParticipantRepository {
       .doc(eventId)
       .collection('participants');
 
-  /// Same ordering as the player app's leaderboard query.
-  Stream<List<AdminParticipant>> watchLeaderboard(String eventId, {int limit = 50}) {
+  /// Every participant, most points first (ties: whoever got there first).
+  Stream<List<AdminParticipant>> watchByPoints(String eventId) {
     return _participants(eventId)
         .orderBy('totalPoints', descending: true)
         .orderBy('lastScanAt')
-        .limit(limit)
         .snapshots()
         .map((snapshot) => snapshot.docs.map(AdminParticipant.fromDoc).toList());
   }
@@ -43,6 +42,19 @@ class ParticipantRepository {
     return _participants(eventId).doc(participantId).update({
       'bonusPoints': FieldValue.increment(points),
       'totalPoints': FieldValue.increment(points),
+    });
+  }
+
+  /// Marks (or unmarks) the prize for the [percent] milestone as handed over
+  /// to this participant.
+  Future<void> setRewardClaimed({
+    required String eventId,
+    required String participantId,
+    required int percent,
+    required bool claimed,
+  }) {
+    return _participants(eventId).doc(participantId).update({
+      'rewardsClaimed': claimed ? FieldValue.arrayUnion([percent]) : FieldValue.arrayRemove([percent]),
     });
   }
 }
