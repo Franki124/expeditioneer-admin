@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><radialGradient id="bgpetals" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#2A2118"/><stop offset="1" stop-color="#0D0B09"/></radialGradient>
+<linearGradient id="gdpetals" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8D4A8"/><stop offset="1" stop-color="#A8895A"/></linearGradient></defs>
+<rect width="512" height="512" fill="url(#bgpetals)"/><circle cx="256" cy="256" r="190" fill="none" stroke="#C9A86A" stroke-width="10" stroke-opacity=".9"/>
+<g transform="translate(256 290)">
+ <path d="M0,-130 C62,-78 84,20 0,112 C-84,20 -62,-78 0,-130Z" fill="#F3ECDD" transform="rotate(-30) translate(0 -62) scale(.92)"/>
+ <path d="M0,-130 C62,-78 84,20 0,112 C-84,20 -62,-78 0,-130Z" fill="#B1394A" transform="rotate(30) translate(0 -62) scale(.92)"/>
+ <path d="M0,-108 Q6,0 0,90" stroke="#7a2232" stroke-width="5" fill="none" stroke-linecap="round" transform="rotate(30) translate(0 -62) scale(.92)"/>
+ <circle cy="44" r="15" fill="#E8D4A8"/>
+</g></svg>
