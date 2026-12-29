@@ -13,7 +13,7 @@ import '../../events/data/quest_library_repository.dart';
 import '../../events/domain/admin_event.dart';
 import '../../events/domain/admin_journal.dart';
 import '../../events/domain/manual_code.dart';
-import '../widgets/quest_list_tile.dart';
+import '../widgets/quest_grid.dart';
 import 'quest_form_dialog.dart';
 import 'quest_library_picker_dialog.dart';
 import 'quest_qr_print_sheet.dart';
@@ -135,17 +135,18 @@ class _QuestsScreenState extends State<QuestsScreen> {
     showQuestFormDialog(context, eventId: eventId, existingJournals: existingJournals, editing: journal);
   }
 
-  Future<void> _reorderJournals(
+  /// Moves the quest at [fromIndex] into the place of the quest at [toIndex];
+  /// the quests in between shift by one.
+  Future<void> _moveJournal(
     BuildContext context,
     String eventId,
     List<AdminJournal> journals,
-    int oldIndex,
-    int newIndex,
+    int fromIndex,
+    int toIndex,
   ) {
-    if (newIndex > oldIndex) newIndex -= 1;
     final reordered = List<AdminJournal>.from(journals);
-    final moved = reordered.removeAt(oldIndex);
-    reordered.insert(newIndex, moved);
+    final moved = reordered.removeAt(fromIndex);
+    reordered.insert(toIndex, moved);
     return context.read<JournalRepository>().reorderJournals(
           eventId: eventId,
           orderedJournalIds: reordered.map((j) => j.id).toList(),
@@ -257,33 +258,13 @@ class _QuestsScreenState extends State<QuestsScreen> {
                                             style: AppTypography.body(color: AppColors.creamDim),
                                           ),
                                         )
-                                      : ReorderableListView.builder(
-                                          buildDefaultDragHandles: false,
-                                          itemCount: journals.length,
-                                          onReorder: (oldIndex, newIndex) =>
-                                              _reorderJournals(context, selected.id, journals, oldIndex, newIndex),
-                                          proxyDecorator: (child, index, animation) => Material(
-                                            color: Colors.transparent,
-                                            shape: RoundedRectangleBorder(borderRadius: AppRadii.card),
-                                            clipBehavior: Clip.antiAlias,
-                                            elevation: 6,
-                                            shadowColor: Colors.black.withValues(alpha: 0.5),
-                                            child: child,
-                                          ),
-                                          itemBuilder: (context, index) {
-                                            final journal = journals[index];
-                                            return Padding(
-                                              key: ValueKey(journal.id),
-                                              padding: const EdgeInsets.only(bottom: AppSpacing.sm12),
-                                              child: QuestListTile(
-                                                index: index,
-                                                journal: journal,
-                                                onEdit: () => _editJournal(context, selected.id, journals, journal),
-                                                onDelete: () => _confirmDelete(context, selected.id, journal),
-                                                onSaveToLibrary: () => _saveToLibrary(context, selected.id, journal),
-                                              ),
-                                            );
-                                          },
+                                      : QuestGrid(
+                                          journals: journals,
+                                          onMove: (fromIndex, toIndex) =>
+                                              _moveJournal(context, selected.id, journals, fromIndex, toIndex),
+                                          onEdit: (journal) => _editJournal(context, selected.id, journals, journal),
+                                          onDelete: (journal) => _confirmDelete(context, selected.id, journal),
+                                          onSaveToLibrary: (journal) => _saveToLibrary(context, selected.id, journal),
                                         ),
                                 ),
                               ],
