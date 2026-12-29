@@ -1,11 +1,11 @@
 {
-    "name": "admin_console",
-    "short_name": "admin_console",
+    "name": "Expeditioneer Admin Console",
+    "short_name": "Journal Admin",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#1A2130",
+    "theme_color": "#1A2130",
+    "description": "Admin panel for the Expedition Journal.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
