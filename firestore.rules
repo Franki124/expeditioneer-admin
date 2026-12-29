@@ -107,7 +107,9 @@ service cloud.firestore {
 
         // doc ID == journalId, so create-only + immutable makes duplicate scans a no-op.
         match /scans/{journalId} {
-          allow read: if isOwner(uid);
+          // Admins read too: EventRepository.deleteEvent has to list these
+          // to delete them (a client can't delete a subcollection blind).
+          allow read: if isOwner(uid) || isAdmin();
           allow create: if isOwner(uid)
             && request.resource.data.scannedAt is timestamp
             && isEventLive(eventId);
@@ -124,7 +126,7 @@ service cloud.firestore {
         // only growing by one entry per write, so a player can't fast-forward
         // through unanswered questions.
         match /quizProgress/{journalId} {
-          allow read: if isOwner(uid);
+          allow read: if isOwner(uid) || isAdmin(); // admin: event-delete cascade lists these
           allow create: if isOwner(uid)
             && request.resource.data.answeredQuestionIds is list
             && request.resource.data.answeredQuestionIds.size() == 1
@@ -144,7 +146,7 @@ service cloud.firestore {
           // scans/{journalId} above, so a duplicate submit for the same
           // question is a no-op rather than a double-count.
           match /answers/{questionId} {
-            allow read: if isOwner(uid);
+            allow read: if isOwner(uid) || isAdmin(); // admin: event-delete cascade lists these
             allow create: if isOwner(uid)
               && request.resource.data.keys().hasAll(['selectedOptionIds', 'isCorrect', 'points'])
               && isEventLive(eventId);

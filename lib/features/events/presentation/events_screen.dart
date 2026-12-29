@@ -45,7 +45,15 @@ class _EventsScreenState extends State<EventsScreen> {
       ),
     );
     if (confirmed == true && context.mounted) {
-      await context.read<EventRepository>().deleteEvent(event.id, event.joinCode);
+      final messenger = ScaffoldMessenger.of(context);
+      try {
+        await context.read<EventRepository>().deleteEvent(event.id, event.joinCode);
+        messenger.showSnackBar(SnackBar(content: Text('Deleted "${event.name}".')));
+      } catch (error) {
+        messenger.showSnackBar(
+          SnackBar(content: Text('Could not delete "${event.name}": $error')),
+        );
+      }
     }
   }
 
